@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex flex-col items-center justify-center min-h-[70vh] px-4 py-6">
+    <div class="w-full max-w-2xl animate-slide-up">
+        <!-- Main card: glassmorphism with golden glow -->
+        <div class="relative overflow-hidden rounded-2xl bg-white/80 backdrop-blur-md shadow-2xl shadow-amber-900/10 border border-amber-200/40 transition-all duration-300 hover:shadow-amber-500/20">
+            
+            <!-- Decorative gold shimmer line at top -->
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-400 bg-[length:200%_100%] animate-shimmer"></div>
+            
+            <!-- Header section with tenant info -->
+            <div class="px-6 pt-6 pb-2 border-b border-amber-200/40">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-100 to-yellow-100 flex items-center justify-center shadow-inner">
+                        <span class="text-xl">💰</span>
+                    </div>
+                    <div>
+                        <h1 class="font-serif text-2xl md:text-3xl font-semibold bg-gradient-to-r from-amber-800 to-amber-600 bg-clip-text text-transparent">
+                            Record Payment
+                        </h1>
+                        <p class="text-amber-700/60 text-sm flex items-center gap-1">
+                            <span class="font-medium text-amber-800">{{ tenant.name }}</span>
+                            <span class="text-xs">•</span>
+                            <span>{{ tenant.property_address }}</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form body with WTForm & CSRF -->
+            <form method="POST" class="p-6 space-y-6">
+                {{ form.csrf_token }}
+                
+                <!-- Amount field with suggested value -->
+                <div>
+                    <label for="amount" class="block text-sm font-semibold text-amber-800 mb-1.5">
+                        Amount <span class="text-amber-500">($)</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-amber-500 text-lg">💵</span>
+                        </div>
+                        {{ form.amount(class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-amber-200 bg-white/60 backdrop-blur-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all duration-200 text-amber-900 placeholder-amber-400/50", step="0.01", placeholder="0.00") }}
+                    </div>
+                    <div class="mt-1.5 text-xs text-amber-600/70 flex items-center gap-1">
+                        <span class="inline-block w-1 h-1 rounded-full bg-amber-400"></span>
+                        Monthly rent is <span class="font-semibold text-amber-800">${{ "%.2f"|format(tenant.monthly_rent) }}</span>
+                        {% if suggested_amount > tenant.monthly_rent %}
+                            <span class="ml-1 text-amber-600">(includes late fee)</span>
+                        {% endif %}
+                    </div>
+                    {% if form.amount.errors %}
+                        {% for error in form.amount.errors %}
+                            <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+
+                <!-- Payment Date field -->
+                <div>
+                    <label for="payment_date" class="block text-sm font-semibold text-amber-800 mb-1.5">
+                        Payment Date
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-amber-500 text-lg">📅</span>
+                        </div>
+                        {{ form.payment_date(class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-amber-200 bg-white/60 backdrop-blur-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all duration-200 text-amber-900") }}
+                    </div>
+                    <div class="mt-1 text-xs text-amber-600/60">
+                        Select the date when payment was received
+                    </div>
+                    {% if form.payment_date.errors %}
+                        {% for error in form.payment_date.errors %}
+                            <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+
+                <!-- For Month field (YYYY-MM) -->
+                <div>
+                    <label for="for_month" class="block text-sm font-semibold text-amber-800 mb-1.5">
+                        For Month
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-amber-500 text-lg">📆</span>
+                        </div>
+                        {{ form.for_month(class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-amber-200 bg-white/60 backdrop-blur-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all duration-200 text-amber-900") }}
+                    </div>
+                    <div class="mt-1 text-xs text-amber-600/60">
+                        Which month does this payment cover? (e.g., 2025-04 for April 2025)
+                    </div>
+                    {% if form.for_month.errors %}
+                        {% for error in form.for_month.errors %}
+                            <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-4">
+                    {{ form.submit(class="group relative flex justify-center items-center gap-2 py-3 px-6 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-semibold shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 overflow-hidden flex-1 cursor-pointer") }}
+                    <a href="{{ url_for('tenant_payments', tenant_id=tenant.id) }}" 
+                       class="inline-flex justify-center items-center gap-2 py-3 px-6 rounded-xl border border-amber-300 text-amber-700 hover:bg-amber-100/50 transition-all duration-200 font-medium">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+
+            <!-- Decorative bottom accent -->
+            <div class="h-0.5 bg-gradient-to-r from-transparent via-amber-300/50 to-transparent w-3/4 mx-auto mb-1"></div>
+        </div>
+
+        <!-- Helpful note outside card -->
+        <div class="mt-6 text-center text-xs text-amber-600/50 flex items-center justify-center gap-2">
+            <span>🏛️</span>
+            <span>Recorded payments will appear in the tenant's payment history</span>
+        </div>
+    </div>
+</div>
+
+<!-- Optional: pre-fill today's date in the payment_date input for convenience -->
+<script>
+    (function() {
+        const paymentDateInput = document.getElementById('payment_date');
+        if (paymentDateInput && !paymentDateInput.value) {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            paymentDateInput.value = `${yyyy}-${mm}-${dd}`;
+        }
+    })();
+</script>
+{% endblock %}

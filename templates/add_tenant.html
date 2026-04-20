@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex flex-col items-center justify-center min-h-[70vh] px-4 py-6">
+    <div class="w-full max-w-2xl animate-slide-up">
+        <!-- Main card: glassmorphism with golden glow -->
+        <div class="relative overflow-hidden rounded-2xl bg-white/80 backdrop-blur-md shadow-2xl shadow-amber-900/10 border border-amber-200/40 transition-all duration-300 hover:shadow-amber-500/20">
+            
+            <!-- Decorative gold shimmer line at top -->
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-400 bg-[length:200%_100%] animate-shimmer"></div>
+            
+            <!-- Header section -->
+            <div class="px-6 pt-6 pb-2 border-b border-amber-200/40">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-100 to-yellow-100 flex items-center justify-center shadow-inner">
+                        <span class="text-xl">🏠</span>
+                    </div>
+                    <div>
+                        <h1 class="font-serif text-2xl md:text-3xl font-semibold bg-gradient-to-r from-amber-800 to-amber-600 bg-clip-text text-transparent">
+                            Add New Tenant
+                        </h1>
+                        <p class="text-amber-700/60 text-sm">Enter tenant details to start tracking payments</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form body with WTForm & CSRF -->
+            <form method="POST" class="p-6 space-y-5">
+                {{ form.csrf_token }}
+                
+                <!-- Full Name -->
+                <div>
+                    <label for="name" class="block text-sm font-semibold text-amber-800 mb-1.5">
+                        Full Name <span class="text-amber-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-amber-500 text-lg">👤</span>
+                        </div>
+                        {{ form.name(class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-amber-200 bg-white/60 backdrop-blur-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all duration-200 text-amber-900 placeholder-amber-400/50", placeholder="John Doe") }}
+                    </div>
+                    {% if form.name.errors %}
+                        {% for error in form.name.errors %}
+                            <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label for="email" class="block text-sm font-semibold text-amber-800 mb-1.5">
+                        Email
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-amber-500 text-lg">📧</span>
+                        </div>
+                        {{ form.email(class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-amber-200 bg-white/60 backdrop-blur-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all duration-200 text-amber-900 placeholder-amber-400/50", placeholder="tenant@example.com") }}
+                    </div>
+                    {% if form.email.errors %}
+                        {% for error in form.email.errors %}
+                            <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+
+                <!-- Phone -->
+                <div>
+                    <label for="phone" class="block text-sm font-semibold text-amber-800 mb-1.5">
+                        Phone
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-amber-500 text-lg">📞</span>
+                        </div>
+                        {{ form.phone(class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-amber-200 bg-white/60 backdrop-blur-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all duration-200 text-amber-900 placeholder-amber-400/50", placeholder="(555) 123-4567") }}
+                    </div>
+                    {% if form.phone.errors %}
+                        {% for error in form.phone.errors %}
+                            <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+
+                <!-- Property Address -->
+                <div>
+                    <label for="property_address" class="block text-sm font-semibold text-amber-800 mb-1.5">
+                        Property Address <span class="text-amber-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-amber-500 text-lg">🏘️</span>
+                        </div>
+                        {{ form.property_address(class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-amber-200 bg-white/60 backdrop-blur-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all duration-200 text-amber-900 placeholder-amber-400/50", placeholder="123 Main St, Apt 4B") }}
+                    </div>
+                    {% if form.property_address.errors %}
+                        {% for error in form.property_address.errors %}
+                            <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+
+                <!-- Monthly Rent -->
+                <div>
+                    <label for="monthly_rent" class="block text-sm font-semibold text-amber-800 mb-1.5">
+                        Monthly Rent ($) <span class="text-amber-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-amber-500 text-lg">💰</span>
+                        </div>
+                        {{ form.monthly_rent(class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-amber-200 bg-white/60 backdrop-blur-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all duration-200 text-amber-900 placeholder-amber-400/50", placeholder="1200.00", step="0.01") }}
+                    </div>
+                    {% if form.monthly_rent.errors %}
+                        {% for error in form.monthly_rent.errors %}
+                            <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+
+                <!-- Due Day -->
+                <div>
+                    <label for="due_day" class="block text-sm font-semibold text-amber-800 mb-1.5">
+                        Due Day of Month <span class="text-amber-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-amber-500 text-lg">📅</span>
+                        </div>
+                        {{ form.due_day(class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-amber-200 bg-white/60 backdrop-blur-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all duration-200 text-amber-900 placeholder-amber-400/50", placeholder="1", min="1", max="31") }}
+                    </div>
+                    <div class="mt-1 text-xs text-amber-600/60">
+                        Day of month when rent is due (1-31)
+                    </div>
+                    {% if form.due_day.errors %}
+                        {% for error in form.due_day.errors %}
+                            <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+
+                <!-- Late Fee -->
+                <div>
+                    <label for="late_fee" class="block text-sm font-semibold text-amber-800 mb-1.5">
+                        Late Fee ($)
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-amber-500 text-lg">⚠️</span>
+                        </div>
+                        {{ form.late_fee(class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-amber-200 bg-white/60 backdrop-blur-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all duration-200 text-amber-900 placeholder-amber-400/50", placeholder="25.00", step="0.01") }}
+                    </div>
+                    <div class="mt-1 text-xs text-amber-600/60">
+                        Automatically added when payment is recorded after the due day.
+                    </div>
+                    {% if form.late_fee.errors %}
+                        {% for error in form.late_fee.errors %}
+                            <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-4">
+                    {{ form.submit(class="group relative flex justify-center items-center gap-2 py-3 px-6 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-500 text-white font-semibold shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 overflow-hidden flex-1 cursor-pointer") }}
+                    <a href="{{ url_for('index') }}" 
+                       class="inline-flex justify-center items-center gap-2 py-3 px-6 rounded-xl border border-amber-300 text-amber-700 hover:bg-amber-100/50 transition-all duration-200 font-medium">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+
+            <!-- Decorative bottom accent -->
+            <div class="h-0.5 bg-gradient-to-r from-transparent via-amber-300/50 to-transparent w-3/4 mx-auto mb-1"></div>
+        </div>
+
+        <!-- Helpful note -->
+        <div class="mt-6 text-center text-xs text-amber-600/50 flex items-center justify-center gap-2">
+            <span>✨</span>
+            <span>All fields marked with <span class="text-amber-500">*</span> are required</span>
+        </div>
+    </div>
+</div>
+{% endblock %}

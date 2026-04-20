@@ -1,0 +1,5 @@
+.\rtrackenv\Scripts\Activate.ps1 - command to use the rtrackenv
+c\ - remove all the current location in terminal
+cd C:\xampp\htdocs\rental_tracker - this is the correct path then 
+rtrackenv\Scripts\activate - to activate the env
+py app.py - to run the app.py

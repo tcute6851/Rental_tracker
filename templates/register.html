@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Centered registration container with flex alignment -->
+<div class="flex flex-col items-center justify-center min-h-[75vh] px-4 py-8">
+    <div class="w-full max-w-md animate-slide-up">
+        <!-- Main card: glassmorphism with golden glow and premium borders -->
+        <div class="relative overflow-hidden rounded-2xl bg-white/80 backdrop-blur-md shadow-2xl shadow-amber-900/10 border border-amber-200/40 transition-all duration-300 hover:shadow-amber-500/20 hover:border-amber-300/60">
+            
+            <!-- Decorative gold shimmer line at top -->
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-400 bg-[length:200%_100%] animate-shimmer"></div>
+            
+            <!-- Card inner padding -->
+            <div class="p-6 md:p-8">
+                <!-- Header section with icon and elegant typography -->
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-emerald-100 to-teal-100 shadow-inner mb-4">
+                        <span class="text-3xl">📝</span>
+                    </div>
+                    <h2 class="font-serif font-semibold text-3xl bg-gradient-to-r from-emerald-800 to-teal-600 bg-clip-text text-transparent">
+                        Create Account
+                    </h2>
+                    <p class="text-amber-700/70 text-sm mt-2 font-light">Join as a landlord or property manager</p>
+                </div>
+
+                <!-- Registration form with WTForm integration -->
+                <form method="POST" class="space-y-5">
+                    {{ form.csrf_token }}   <!-- ✅ CSRF protection added here -->
+                    
+                    <!-- Username field -->
+                    <div>
+                        <label for="username" class="block text-sm font-semibold text-amber-800 mb-1.5">
+                            Username
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="text-amber-500 text-lg">👤</span>
+                            </div>
+                            {{ form.username(class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-amber-200 bg-white/60 backdrop-blur-sm focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 transition-all duration-200 text-amber-900 placeholder-amber-400/50", placeholder="choose a username") }}
+                        </div>
+                        {% if form.username.errors %}
+                            {% for error in form.username.errors %}
+                                <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+
+                    <!-- Password field -->
+                    <div>
+                        <label for="password" class="block text-sm font-semibold text-amber-800 mb-1.5">
+                            Password
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="text-amber-500 text-lg">🗝️</span>
+                            </div>
+                            {{ form.password(class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-amber-200 bg-white/60 backdrop-blur-sm focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 transition-all duration-200 text-amber-900 placeholder-amber-400/50", placeholder="••••••••") }}
+                        </div>
+                        {% if form.password.errors %}
+                            {% for error in form.password.errors %}
+                                <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+                            {% endfor %}
+                        {% endif %}
+                        <p class="text-xs text-amber-600/60 mt-1">Minimum 8 characters, at least one digit and one special character.</p>
+                    </div>
+
+                    <!-- Confirm Password field -->
+                    <div>
+                        <label for="confirm" class="block text-sm font-semibold text-amber-800 mb-1.5">
+                            Confirm Password
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="text-amber-500 text-lg">✓</span>
+                            </div>
+                            {{ form.confirm(class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-amber-200 bg-white/60 backdrop-blur-sm focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 transition-all duration-200 text-amber-900 placeholder-amber-400/50", placeholder="repeat password") }}
+                        </div>
+                        {% if form.confirm.errors %}
+                            {% for error in form.confirm.errors %}
+                                <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+
+                    <!-- Register button with emerald gradient and hover effect -->
+                    <button type="submit" 
+                            class="group relative w-full flex justify-center items-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-semibold shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 overflow-hidden">
+                        <span class="relative z-10">Register Account</span>
+                        <span class="relative z-10 text-lg">✨</span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-teal-500 to-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </button>
+                </form>
+
+                <!-- Divider with elegant text -->
+                <div class="relative my-8">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-amber-200/60"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-4 bg-white/40 backdrop-blur-sm text-amber-600 text-xs font-medium rounded-full">already registered?</span>
+                    </div>
+                </div>
+
+                <!-- Login link and additional info -->
+                <div class="text-center space-y-3">
+                    <a href="{{ url_for('login') }}" 
+                       class="inline-flex items-center gap-2 text-amber-700 hover:text-amber-900 font-medium transition-colors duration-200 group">
+                        <span>Sign in to your account</span>
+                        <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+                    </a>
+                    <div class="text-xs text-amber-600/60 flex justify-center gap-3">
+                        <span class="flex items-center gap-1">🏛️</span>
+                        <span>Start managing rentals with confidence</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subtle golden bottom accent -->
+            <div class="h-0.5 bg-gradient-to-r from-transparent via-amber-300/50 to-transparent w-3/4 mx-auto mb-1"></div>
+        </div>
+
+        <!-- Elegant footnote or decorative text outside card -->
+        <div class="text-center mt-6 text-xs text-amber-600/50 font-light">
+            <span class="inline-flex items-center gap-1">🔒 Your data is protected — join the golden standard</span>
+        </div>
+    </div>
+</div>
+{% endblock %}
